@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Morning Psalms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:wght@400;600;700&family=Noto+Serif+SC:wght@500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#1b140e;--panel:#241b13;--panel2:#2c2118;--line:rgba(243,234,216,.13);--ink:#f3ead8;--dim:#bfb097;--gold:#e8b45a;--green:#9cc98a;--rose:#e39a8f;--serif:"Cormorant Garamond","Noto Serif SC",Georgia,serif;--sans:"Nunito Sans","Noto Sans SC",system-ui,-apple-system,sans-serif}
+html[lang=zh]{--serif:"Noto Serif SC","Cormorant Garamond",serif;--sans:"Noto Sans SC","Nunito Sans",system-ui,sans-serif}
+html[lang=zh] #verse{font-size:clamp(1.3rem,4.2vw,1.7rem);line-height:1.6}html[lang=zh] .big,html[lang=zh] #diff{font-size:1.35rem;line-height:1.7}html[lang=zh] #prayer{font-style:normal;font-size:1.15rem;line-height:1.8}html[lang=zh] p{line-height:1.85}html[lang=zh] .lab{letter-spacing:.3em}
+#langb{padding:6px 12px;border-radius:999px;border:1px solid rgba(232,180,90,.45);background:none;color:var(--gold);font-size:.78rem;font-weight:700}
+#fade .c{display:inline-block;transition:.3s}#fade .c.h{color:transparent;border-bottom:2px solid rgba(232,180,90,.5);cursor:pointer;margin:0 1px}#fade .c.h.peek{color:var(--gold)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(120% 60% at 50% -10%,#3a2816 0%,var(--bg) 60%) fixed}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:720px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 20px 80px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+#date{font-family:var(--serif);font-size:1.05rem;color:var(--dim);letter-spacing:.02em}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.2rem,7vw,3.2rem);line-height:1.02;margin:6px 0 4px}
+#ps{color:var(--gold);font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+#stats{display:flex;gap:8px;flex:none;margin-top:4px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(36,27,19,.7);font-size:.78rem;color:var(--dim);white-space:nowrap}
+.pill b{color:var(--ink);font-weight:700}
+.pill svg{width:14px;height:14px;color:var(--gold)}
+section{margin-top:26px}
+.lab{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+p{line-height:1.7;margin:0 0 14px;color:#e9dfcb}
+.serif{font-family:var(--serif)}
+/* verse */
+#vcard{background:linear-gradient(160deg,#33251a,#241b13 70%);border-color:rgba(232,180,90,.3);position:relative;overflow:hidden}
+#vcard:before{content:"";position:absolute;inset:-40% -20% auto auto;width:260px;height:260px;background:radial-gradient(circle,rgba(232,180,90,.16),transparent 65%)}
+#verse{font-family:var(--serif);font-size:clamp(1.5rem,4.6vw,1.95rem);line-height:1.32;margin:0 0 12px;position:relative}
+#vref{color:var(--gold);font-weight:700;font-size:.85rem;letter-spacing:.04em}
+#promise{position:relative;margin:0 0 14px;padding:0 0 14px;border-bottom:1px dashed var(--line);font-size:.95rem;line-height:1.55;color:var(--ink)}#promise b{display:block;color:var(--gold);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:4px}
+#hook{margin:16px 0 0;padding-top:14px;border-top:1px dashed var(--line);font-size:.9rem;color:var(--dim);line-height:1.6}
+#hook b{color:var(--gold);font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid rgba(232,180,90,.5);background:rgba(232,180,90,.1);color:var(--gold);font-weight:700;font-size:.86rem}
+.btn:hover{background:rgba(232,180,90,.2)}
+.btn.solid{background:var(--gold);color:#22180f;border-color:var(--gold)}
+.btn.ghost{border-color:var(--line);background:none;color:var(--dim)}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+/* practice */
+#steps{display:flex;gap:6px;margin:0 0 16px}
+#steps button{flex:1;padding:9px 6px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--dim);font-size:.8rem;font-weight:600;text-align:center}
+#steps button.on{border-color:var(--gold);color:var(--gold);background:rgba(232,180,90,.08)}
+#steps button.ok{color:var(--green)}
+#steps button.ok:after{content:" ✓"}
+.pane[hidden]{display:none}
+.big{font-family:var(--serif);font-size:1.55rem;line-height:1.45}
+#dots{display:flex;gap:10px;margin:14px 0}
+#dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--gold);transition:.3s}
+#dots i.on{background:var(--gold)}
+#fade .w{display:inline-block;margin-right:.28em;transition:.3s}
+#fade .w.h{color:transparent;border-bottom:2px solid rgba(232,180,90,.55);min-width:1.4em;cursor:pointer}
+#fade .w.h.peek{color:var(--gold)}
+#fade .w.fl{cursor:pointer;color:var(--gold)}
+#fade .w.fl .r{color:transparent;border-bottom:2px solid rgba(232,180,90,.4)}
+#fade .w.fl.peek .r{color:var(--gold);border-color:transparent}
+#lvl{display:flex;gap:6px;margin:16px 0 8px}
+#lvl button{width:38px;height:8px;border-radius:4px;border:0;background:rgba(243,234,216,.15);padding:0}
+#lvl button.on{background:var(--gold)}
+.hint{font-size:.82rem;color:var(--dim);margin:6px 0 0}
+textarea{width:100%;min-height:110px;resize:vertical;background:#1b140e;border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--ink);font-family:var(--serif);font-size:1.3rem;line-height:1.4}
+textarea:focus{outline:none;border-color:rgba(232,180,90,.6)}
+#mic{width:42px;height:42px;padding:0;justify-content:center}
+#mic.rec{background:var(--rose);border-color:var(--rose);color:#22180f;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(227,154,143,.18)}}
+#diff{margin-top:14px;font-family:var(--serif);font-size:1.3rem;line-height:1.5}
+#diff .ok{color:var(--green)}#diff .miss{color:var(--rose);text-decoration:underline dotted}
+#score{font-weight:700;margin:10px 0 0}
+/* review */
+#rev .q{font-family:var(--serif);font-size:1.4rem;line-height:1.4;min-height:2em}
+#rev .q .blank{color:var(--dim);letter-spacing:.1em}
+#revn{font-size:.8rem;color:var(--dim)}
+.g1{border-color:rgba(227,154,143,.6)!important;color:var(--rose)!important;background:none!important}
+.g2{border-color:var(--line)!important;color:var(--ink)!important;background:none!important}
+.g3{border-color:rgba(156,201,138,.6)!important;color:var(--green)!important;background:rgba(156,201,138,.08)!important}
+/* text sections */
+details{border-top:1px solid var(--line);padding:14px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:.95rem}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--gold);font-size:1.3rem;font-weight:400}
+details[open] summary:after{content:"–"}
+details>div{padding-top:12px}
+#psalm .v{display:block;font-family:var(--serif);font-size:1.22rem;line-height:1.5;margin:0 0 8px;white-space:pre-line}
+#psalm sup{color:var(--gold);font-family:var(--sans);font-size:.65rem;margin-right:4px;font-weight:700}
+#psalm .v.hl{background:rgba(232,180,90,.1);border-left:2px solid var(--gold);padding-left:10px;margin-left:-12px}
+#med p:first-letter{}
+#prayer{font-family:var(--serif);font-style:italic;font-size:1.3rem;line-height:1.5;color:var(--ink)}
+.small{font-size:.75rem;color:var(--dim);line-height:1.5}
+/* collection */
+#coll .it{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+#coll .it:last-child{border-bottom:0}
+#coll .r{font-weight:700;font-size:.85rem}
+#coll .t{font-family:var(--serif);font-size:1.05rem;color:var(--dim);margin-top:2px}
+.lv{display:flex;gap:3px;flex:none}.lv i{width:7px;height:7px;border-radius:50%;background:rgba(243,234,216,.15)}.lv i.on{background:var(--gold)}
+#days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+#days button{flex:none;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--dim);font-size:.8rem;text-align:left}
+#days button b{display:block;color:var(--ink);font-family:var(--serif);font-size:1rem}
+#days button.cur{border-color:var(--gold)}
+#msg{padding:40px 0;text-align:center;color:var(--dim)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--gold);color:#22180f;padding:10px 18px;border-radius:999px;font-weight:700;font-size:.88rem;transition:.35s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><div id="date"></div><h1 id="title">Morning Psalms</h1><div id="ps"></div></div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px"><button id="langb" type="button">中文</button><div id="stats"></div></div>
+  </header>
+  <div id="msg"></div>
+  <div id="main" hidden>
+    <section id="revsec" hidden>
+      <p class="lab"><span data-en="Review first" data-zh="先复习">Review first</span> <span id="revn"></span></p>
+      <div class="card" id="rev"></div>
+    </section>
+
+    <section>
+      <p class="lab" data-en="Today's promise" data-zh="今天的应许">Today's promise</p>
+      <div class="card" id="vcard">
+        <p id="promise"></p><p id="verse"></p>
+        <div class="row" style="justify-content:space-between"><span id="vref"></span><button class="btn solid" id="memb" type="button" data-en="Memorize this verse" data-zh="背诵这节经文">Memorize this verse</button></div>
+        <p id="hook"></p>
+      </div>
+    </section>
+
+    <section id="prac" hidden>
+      <p class="lab" data-en="Memorize in three steps" data-zh="三步背诵">Memorize in three steps</p>
+      <div class="card">
+        <div id="steps"><button data-s="0" type="button" data-en="1 · Read" data-zh="1 · 朗读">1 · Read</button><button data-s="1" type="button" data-en="2 · Fade" data-zh="2 · 渐隐">2 · Fade</button><button data-s="2" type="button" data-en="3 · Recall" data-zh="3 · 默写">3 · Recall</button></div>
+        <div class="pane" data-p="0">
+          <div class="big" id="readv"></div>
+          <div id="dots"><i></i><i></i><i></i></div>
+          <p class="hint" data-en="Say it out loud slowly, reference included. Tap after each time. Speaking uses your ears and mouth, so it sticks better than silent reading." data-zh="连同经文出处，慢慢大声念出来，每念一次就点一下。用口念、用耳听，比默读记得更牢。">Say it out loud slowly, reference included. Tap after each time. Speaking uses your ears and mouth, so it sticks better than silent reading.</p>
+          <div class="row" style="margin-top:12px"><button class="btn" id="said" type="button" data-en="I said it" data-zh="我念了">I said it</button></div>
+        </div>
+        <div class="pane" data-p="1" hidden>
+          <div class="big" id="fade"></div>
+          <div id="lvl"></div>
+          <p class="hint" id="fhint"></p>
+          <div class="row" style="margin-top:12px"><button class="btn ghost" id="fless" type="button" data-en="Show more" data-zh="多显示一些">Show more</button><button class="btn" id="fmore" type="button">Hide more</button></div>
+        </div>
+        <div class="pane" data-p="2" hidden>
+          <p class="hint" style="margin:0 0 10px" data-en="Type it, or tap the mic and say it, without looking. Start with the reference." data-zh="不看经文，打出来或点麦克风念出来。先从出处开始。">Type it, or tap the mic and say it, without looking. Start with the reference.</p>
+          <textarea id="ans" placeholder="Psalm …" autocomplete="off" spellcheck="false"></textarea>
+          <div class="row" style="margin-top:10px"><button class="btn ghost" id="mic" type="button" hidden aria-label="Say it aloud"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="btn solid" id="chk" type="button" data-en="Check" data-zh="检查">Check</button><button class="btn ghost" id="again" type="button" hidden data-en="Try again" data-zh="再试一次">Try again</button></div>
+          <div id="diff"></div><p id="score"></p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <details id="dpsalm"><summary id="pslab">Read the whole psalm</summary><div><div id="psalm"></div><p class="small" id="pscopy"></p></div></details>
+      <details open><summary data-en="Background" data-zh="背景">Background</summary><div><p id="bg"></p></div></details>
+      <details open><summary data-en="Meditation" data-zh="默想">Meditation</summary><div id="med"></div></details>
+      <details open><summary data-en="Prayer" data-zh="祷告">Prayer</summary><div><p id="prayer"></p><p class="small" id="more"></p></div></details>
+    </section>
+
+    <section>
+      <p class="lab" data-en="Promises you are keeping" data-zh="你正在持守的应许">Promises you are keeping</p>
+      <div class="card" id="coll"></div>
+      <p class="small" style="margin-top:10px" data-en="Each dot is one review you got right. Reviews come back after 1, 3, 7, 14, 30 and 60 days. Five dots means it is yours for good." data-zh="每一个点代表一次答对的复习。复习会在 1、3、7、14、30 和 60 天后回来。五个点表示这个应许已经牢牢记住了。">Each dot is one review you got right. Reviews come back after 1, 3, 7, 14, 30 and 60 days. Five dots means it is yours for good.</p>
+    </section>
+
+    <section>
+      <p class="lab" data-en="Earlier days" data-zh="之前的日子">Earlier days</p>
+      <div id="days"></div>
+    </section>
+    <p class="small" style="margin-top:34px" id="copy">Verses of the day are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.</p>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const INT = [0, 1, 3, 7, 14, 30, 60];
+const kst = (off = 0) => { const d = new Date(Date.now() + 9 * 3600e3 + off * 864e5); return d.toISOString().slice(0, 10); };
+const addDays = (iso, n) => { const d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const TODAY = kst();
+let picked = false, db = null, uid = null, DAYS = [], cur = null, cv = null, prog = {}, stats = { streak: 0, best: 0, last: '' }, PS = null, PSZ = null;
+const toast = t => { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 2200); };
+
+/* ---------- language ---------- */
+const LS = { get(k) { try { return JSON.parse(localStorage.getItem('mps-' + k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('mps-' + k, JSON.stringify(v)); } catch (e) {} } };
+let lang = LS.get('lang') === 'zh' ? 'zh' : 'en';
+const ZH = () => lang === 'zh';
+const L = (en, zh) => ZH() ? zh : en;
+const fmtDate = iso => new Date(iso + 'T00:00:00Z').toLocaleDateString(ZH() ? 'zh-CN' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+const psName = n => L('Psalm ', '诗篇 第') + n + L('', '篇');
+const zhRef = r => r.replace(/^Psalm\s*/, '诗篇 ');
+const stripHead = t => t.replace(/^（[^）]*）/, '');
+async function loadZh() { if (!PSZ) PSZ = await (await fetch('psalms-zh.json')).json(); return PSZ; }
+function cuv(d) {
+  if (d.zhVerse) return d.zhVerse;
+  if (!PSZ) return '';
+  const m = /:(\d+)(?:-(\d+))?/.exec(d.verseRef); if (!m) return '';
+  const a = +m[1], b = m[2] ? +m[2] : a, ch = PSZ[d.psalm - 1] || [];
+  return ch.slice(a - 1, b).map(stripHead).join('').replace(/[，；：、]$/, '。');
+}
+/* a day seen in the current language */
+function view(d) {
+  if (!ZH()) return { key: d.date, ref: d.verseRef, verse: d.verse, promise: d.promise, title: d.title, hook: d.hook, background: d.background, meditation: d.meditation, prayer: d.prayer, readMore: d.readMore };
+  return { key: d.date + '-zh', ref: zhRef(d.verseRef), verse: cuv(d), promise: d.promise_zh || d.promise, title: d.title_zh || d.title, hook: d.hook_zh || d.hook, background: d.background_zh || d.background, meditation: d.meditation_zh || d.meditation, prayer: d.prayer_zh || d.prayer, readMore: d.readMore_zh || d.readMore };
+}
+
+/* ---------- storage (db private per person, or this browser) ---------- */
+async function saveProg(key) {
+  const v = prog[key]; LS.set('prog', prog);
+  if (db && uid) try { await db.doc(`data/users/${uid}/v-${key}`).set(v); } catch (e) {}
+}
+async function saveStats() {
+  LS.set('stats', stats);
+  if (db && uid) try { await db.doc(`data/users/${uid}/stats`).set(stats); } catch (e) {}
+}
+
+/* ---------- tokens: words in English, characters in Chinese ---------- */
+const isZhText = t => /[\u3400-\u9fff]/.test(t);
+const words = s => s.split(/\s+/).filter(Boolean);
+const norm = w => w.toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9']/g, '');
+const zhTok = t => (t.match(/[\u3400-\u9fff]|\d+/g) || []);
+const isTokCh = c => /[\u3400-\u9fff0-9]/.test(c);
+
+/* ---------- render a day ---------- */
+function show(d) {
+  cur = d; cv = view(d);
+  $('#date').textContent = fmtDate(d.date) + (d.date === TODAY ? '' : L(' (earlier day)', '（之前）'));
+  $('#title').textContent = cv.title;
+  $('#ps').textContent = psName(d.psalm);
+  $('#promise').hidden = !cv.promise; $('#promise').innerHTML = '<b>' + L('God promises', '神应许') + '</b>' + esc(cv.promise || '');
+  $('#verse').textContent = L('“', '「') + cv.verse + L('”', '」');
+  $('#vref').textContent = cv.ref + L(' ESV', '　和合本');
+  $('#hook').innerHTML = '<b>' + L('Memory hook. ', '记忆提示：') + '</b>' + esc(cv.hook || '');
+  $('#bg').textContent = cv.background || '';
+  $('#med').innerHTML = (cv.meditation || []).map(p => `<p>${esc(p)}</p>`).join('');
+  $('#prayer').textContent = cv.prayer || '';
+  $('#more').textContent = cv.readMore ? L('Read alongside: ', '同读：') + cv.readMore : '';
+  $('#pslab').textContent = L('Read the whole of Psalm ' + d.psalm, '阅读诗篇第' + d.psalm + '篇全文');
+  $('#psalm').innerHTML = ''; $('#dpsalm').open = false;
+  $('#memb').textContent = prog[cv.key] ? L('Practice again', '再练习一次') : L('Memorize this verse', '背诵这节经文');
+  $('#prac').hidden = true;
+  $$('#days button').forEach(b => b.classList.toggle('cur', b.dataset.d === d.date));
+}
+$('#dpsalm').addEventListener('toggle', async () => {
+  if (!$('#dpsalm').open || $('#psalm').innerHTML) return;
+  $('#psalm').textContent = L('Loading…', '加载中…');
+  try {
+    const m = /:(\d+)(?:-(\d+))?/.exec(cur.verseRef), a = m ? +m[1] : 0, b = m && m[2] ? +m[2] : a;
+    let ch, head = '';
+    if (ZH()) { await loadZh(); ch = PSZ[cur.psalm - 1].slice(); const h = /^（([^）]*)）/.exec(ch[0]); if (h) { head = h[1]; ch[0] = stripHead(ch[0]); } }
+    else { if (!PS) PS = await (await fetch('psalms.json')).json(); ch = PS[cur.psalm - 1].map(v => v.replace(/¶/g, '')); }
+    $('#psalm').innerHTML = (head ? `<p class="small" style="margin:0 0 10px">${esc(head)}</p>` : '') + ch.map((v, i) => `<span class="v${i + 1 >= a && i + 1 <= b ? ' hl' : ''}"><sup>${i + 1}</sup>${esc(v)}</span>`).join('');
+  } catch (e) { $('#psalm').textContent = L('Could not load the psalm text.', '无法加载经文。'); }
+});
+
+/* ---------- practice ---------- */
+let step = 0, said = 0, lvl = 1, hidOrder = [];
+const refLine = t => `<div style="font-size:1rem;color:var(--gold);margin-top:6px;font-family:var(--sans);font-weight:700">${esc(t)}</div>`;
+function units() { // English: words. Chinese: characters (punctuation kept, never hidden)
+  return ZH() ? [...cv.verse].map(c => ({ t: c, tok: isTokCh(c) })) : words(cv.verse).map(w => ({ t: w, tok: true }));
+}
+function openPrac() {
+  $('#prac').hidden = false; said = 0; lvl = 1;
+  const u = units(), idx = u.map((x, i) => x.tok ? i : -1).filter(i => i >= 0);
+  hidOrder = idx.sort((a, b) => ((a * 7919 + cur.psalm) % 13) - ((b * 7919 + cur.psalm) % 13));
+  $('#readv').innerHTML = esc(cv.verse) + refLine(cv.ref);
+  $('#ans').value = ''; $('#ans').placeholder = L('Psalm …', '诗篇 …'); $('#diff').innerHTML = ''; $('#score').textContent = ''; $('#again').hidden = true; $('#chk').hidden = false;
+  $$('#steps button').forEach(b => b.classList.remove('ok'));
+  go(0); $('#prac').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function go(s) {
+  step = s;
+  $$('#steps button').forEach((b, i) => { b.classList.toggle('on', i === s); });
+  $$('.pane').forEach((p, i) => p.hidden = i !== s);
+  if (s === 0) $$('#dots i').forEach((d, i) => d.classList.toggle('on', i < said));
+  if (s === 1) drawFade();
+  if (s === 2) setTimeout(() => $('#ans').focus({ preventScroll: true }), 50);
+}
+$('#memb').onclick = openPrac;
+$('#steps').onclick = e => { const b = e.target.closest('button'); if (b) go(+b.dataset.s); };
+$('#said').onclick = () => {
+  said = Math.min(3, said + 1); $$('#dots i').forEach((d, i) => d.classList.toggle('on', i < said));
+  if (said === 3) { $('#steps button[data-s="0"]').classList.add('ok'); setTimeout(() => go(1), 450); }
+};
+const LV = () => ZH() ? ['全部显示', '隐藏三分之一', '隐藏三分之二', '每句只留第一个字', '全部隐藏'] : ['All words', 'A third hidden', 'Two thirds hidden', 'First letters only', 'Everything hidden'];
+function drawFade() {
+  const u = units(), n = hidOrder.length, hideN = lvl === 1 ? Math.ceil(n / 3) : lvl === 2 ? Math.ceil(n * 2 / 3) : lvl >= 3 ? n : 0;
+  const hid = new Set(hidOrder.slice(0, hideN));
+  if (ZH()) {
+    let first = true;
+    $('#fade').innerHTML = u.map((x, i) => {
+      if (!x.tok) { first = true; return `<span class="c">${esc(x.t)}</span>`; }
+      const keep = lvl === 3 && first; first = false;
+      return hid.has(i) && !keep ? `<span class="c h">${esc(x.t)}</span>` : `<span class="c">${esc(x.t)}</span>`;
+    }).join('') + refLine(lvl >= 4 ? '' : cv.ref);
+  } else {
+    $('#fade').innerHTML = u.map((x, i) => {
+      const w = x.t;
+      if (!hid.has(i)) return `<span class="w">${esc(w)}</span>`;
+      if (lvl === 3) { const m = /^([^A-Za-z]*[A-Za-z])(.*)$/.exec(w) || ['', w, '']; return `<span class="w fl">${esc(m[1])}<span class="r">${esc(m[2])}</span></span>`; }
+      return `<span class="w h">${esc(w)}</span>`;
+    }).join('') + refLine(lvl >= 4 ? '' : cv.ref);
+  }
+  const lv = LV();
+  $('#lvl').innerHTML = lv.map((_, i) => `<button type="button" class="${i <= lvl ? 'on' : ''}" data-l="${i}" aria-label="${lv[i]}"></button>`).join('');
+  $('#fhint').textContent = lv[lvl] + L('. Say the whole verse aloud, filling the gaps. Tap a gap to peek.', '。把整节经文大声念出来，填补空白。点空白处可以偷看。');
+  $('#fless').disabled = lvl === 0;
+  $('#fmore').textContent = lvl >= 4 ? L('Go to recall', '去默写') : L('Hide more', '再隐藏一些');
+}
+$('#fade').onclick = e => { const w = e.target.closest('.h,.fl'); if (w) { w.classList.add('peek'); setTimeout(() => w.classList.remove('peek'), 1400); } };
+$('#lvl').onclick = e => { const b = e.target.closest('button'); if (b) { lvl = +b.dataset.l; drawFade(); } };
+$('#fless').onclick = () => { lvl = Math.max(0, lvl - 1); drawFade(); };
+$('#fmore').onclick = () => { if (lvl >= 4) { $('#steps button[data-s="1"]').classList.add('ok'); go(2); } else { lvl++; drawFade(); } };
+
+function lcs(T, G) {
+  const n = T.length, m = G.length, Lm = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) Lm[i][j] = T[i] === G[j] ? Lm[i + 1][j + 1] + 1 : Math.max(Lm[i + 1][j], Lm[i][j + 1]);
+  const hit = new Array(n).fill(false); let i = 0, j = 0;
+  while (i < n && j < m) { if (T[i] === G[j]) { hit[i] = true; i++; j++; } else if (Lm[i + 1][j] >= Lm[i][j + 1]) i++; else j++; }
+  const extra = Math.max(0, m - Lm[0][0]);
+  return { hit, score: Math.max(0, Math.round(100 * (Lm[0][0] - extra * 0.5) / Math.max(1, n))) };
+}
+function grade(input, v) {
+  const fullText = v.ref + ' ' + v.verse;
+  if (isZhText(v.verse)) {
+    const T = zhTok(fullText), r = lcs(T, zhTok(input));
+    let k = 0; // paint characters of the full text by their token
+    const html = (fullText.match(/\d+|[\s\S]/g) || []).map(c => { if (/^\d+$/.test(c) || /[\u3400-\u9fff]/.test(c)) return `<span class="${r.hit[k++] ? 'ok' : 'miss'}">${esc(c)}</span>`; return esc(c); }).join('');
+    return { html, score: r.score };
+  }
+  const target = words(fullText), r = lcs(target.map(norm), words(input).map(norm).filter(Boolean));
+  return { html: target.map((w, i) => `<span class="${r.hit[i] ? 'ok' : 'miss'}">${esc(w)}</span>`).join(' '), score: r.score };
+}
+$('#chk').onclick = async () => {
+  const v = $('#ans').value.trim(); if (!v) { $('#ans').focus(); return; }
+  const r = grade(v, cv);
+  $('#diff').innerHTML = r.html;
+  const pass = r.score >= 95;
+  $('#score').innerHTML = pass ? `<span style="color:var(--green)">${r.score}% · ${L('Well done. It will come back for review tomorrow.', '做得好！明天会回来复习。')}</span>` : `<span style="color:var(--rose)">${r.score}%</span> · ${L('The underlined words slipped. Look at them once, then try again.', '有底线的字漏掉了。看一眼，再试一次。')}`;
+  $('#chk').hidden = true; $('#again').hidden = false;
+  if (pass) {
+    $('#steps button[data-s="2"]').classList.add('ok');
+    if (!prog[cv.key]) { prog[cv.key] = { key: cv.key, ref: cv.ref, verse: cv.verse, promise: cv.promise || '', lang, box: 0, due: addDays(TODAY, 1), learned: TODAY }; await saveProg(cv.key); }
+    if (stats.last !== TODAY) { stats.streak = stats.last === kst(-1) ? stats.streak + 1 : 1; stats.best = Math.max(stats.best, stats.streak); stats.last = TODAY; await saveStats(); toast(L('Day ' + stats.streak + ' in a row', '连续第 ' + stats.streak + ' 天')); }
+    drawStats(); drawColl(); $('#memb').textContent = L('Practice again', '再练习一次');
+  }
+};
+$('#again').onclick = () => { $('#ans').value = ''; $('#diff').innerHTML = ''; $('#score').textContent = ''; $('#again').hidden = true; $('#chk').hidden = false; $('#ans').focus(); };
+
+/* mic (dictation) */
+let dict = null, recOn = false;
+$('#mic').onclick = () => {
+  if (!dict) return;
+  if (recOn) { dict.stop().catch(() => {}); return; }
+  const sep = ZH() ? '' : ' ';
+  let fin = $('#ans').value ? $('#ans').value.trim() + sep : '';
+  dict.onPartial(({ text }) => { $('#ans').value = fin + text; });
+  dict.onFinal(({ text }) => { fin += text + sep; $('#ans').value = fin; });
+  dict.onState(({ state }) => { recOn = state === 'listening'; $('#mic').classList.toggle('rec', recOn); });
+  dict.start().catch(e => { if (e && /not_granted/.test(e.message || e)) $('#mic').hidden = true; });
+};
+
+/* ---------- review ---------- */
+let queue = [], qi = 0, revealed = false;
+function buildQueue() { queue = Object.values(prog).filter(p => p.due <= TODAY && !String(p.key).startsWith(TODAY)).sort((a, b) => a.due < b.due ? -1 : 1); qi = 0; drawRev(); }
+function cue(p) {
+  if (isZhText(p.verse)) { const t = [...p.verse]; return esc(t.slice(0, 3).join('')) + ' <span class="blank">' + '＿'.repeat(Math.min(8, Math.max(1, t.length - 3))) + '</span>'; }
+  const ws = words(p.verse); return esc(ws.slice(0, 2).join(' ')) + ' <span class="blank">' + '_ '.repeat(Math.min(10, Math.max(1, ws.length - 2))) + '</span>';
+}
+function drawRev() {
+  $('#revsec').hidden = !queue.length;
+  if (!queue.length) return;
+  if (qi >= queue.length) { $('#rev').innerHTML = `<p class="q" style="margin:0">${L('All reviews done for today.', '今天的复习都完成了。')}</p><p class="hint">${L('They will come back when they are due.', '到时候它们会再回来。')}</p>`; $('#revn').textContent = ''; return; }
+  const p = queue[qi];
+  $('#revn').textContent = L(`· ${qi + 1} of ${queue.length}`, `· 第 ${qi + 1} / ${queue.length} 个`);
+  $('#rev').innerHTML = `<div style="color:var(--gold);font-weight:700;font-size:.9rem;margin-bottom:4px">${esc(p.ref)}</div>${p.promise ? `<div class="hint" style="margin:0 0 10px">${esc(p.promise)}</div>` : ''}
+    <div class="q">${revealed ? esc(p.verse) : cue(p)}</div>
+    <p class="hint">${revealed ? L('How did it go?', '记得怎么样？') : L('Say the rest aloud from memory, then reveal.', '凭记忆把后面念出来，再揭晓。')}</p>
+    <div class="row" style="margin-top:12px">${revealed
+      ? `<button class="btn g1" data-g="1" type="button">${L('Forgot', '忘了')}</button><button class="btn g2" data-g="2" type="button">${L('Shaky', '不太熟')}</button><button class="btn g3" data-g="3" type="button">${L('Got it', '记住了')}</button>`
+      : `<button class="btn solid" id="reveal" type="button">${L('Reveal', '揭晓')}</button>`}</div>`;
+}
+$('#rev').onclick = async e => {
+  if (e.target.closest('#reveal')) { revealed = true; drawRev(); return; }
+  const g = e.target.closest('[data-g]'); if (!g) return;
+  const p = prog[queue[qi].key], k = +g.dataset.g;
+  if (k === 3) p.box = Math.min(6, (p.box || 0) + 1);
+  if (k === 1) p.box = 0;
+  p.due = addDays(TODAY, k === 3 ? INT[p.box] : 1); p.last = TODAY;
+  await saveProg(p.key); revealed = false; qi++; drawRev(); drawColl(); drawStats();
+  if (k === 3 && p.box === 5) toast(L(p.ref + ' is yours now', p.ref + ' 已经牢牢记住了'));
+};
+
+/* ---------- side panels ---------- */
+function drawStats() {
+  const mem = Object.values(prog).filter(p => p.box >= 5).length, n = Object.keys(prog).length;
+  const live = stats.last === TODAY || stats.last === kst(-1) ? stats.streak : 0;
+  $('#stats').innerHTML = `<span class="pill" title="${L('Days in a row', '连续天数')}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c3 4 6 7 6 11a6 6 0 0 1-12 0c0-2 1-4 2-5 0 2 1 3 2 3 0-4 0-6 2-9z"/></svg><b>${live}</b></span><span class="pill" title="${L('Verses learned', '已背经文')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><b>${n}</b>${mem ? ' · ' + mem + L(' kept', ' 已牢记') : ''}</span>`;
+}
+function drawColl() {
+  const ps = Object.values(prog).sort((a, b) => a.key < b.key ? 1 : -1);
+  $('#coll').innerHTML = ps.length ? ps.map(p => `<div class="it"><div><div class="r">${esc(p.ref)}</div><div class="t">${esc(p.promise || (p.verse.length > 70 ? p.verse.slice(0, 68) + '…' : p.verse))}</div></div><div style="text-align:right"><div class="lv">${[1, 2, 3, 4, 5].map(i => `<i class="${(p.box || 0) >= i ? 'on' : ''}"></i>`).join('')}</div><div class="small" style="margin-top:4px">${p.due <= TODAY ? L('review today', '今天复习') : L('next ', '下次 ') + p.due.slice(5).replace('-', '/')}</div></div></div>`).join('')
+    : `<p class="hint" style="margin:0">${L('Pass the recall step and your first promise lands here.', '通过默写后，你的第一个应许就会出现在这里。')}</p>`;
+}
+function drawDays() {
+  $('#days').innerHTML = DAYS.filter(d => d.date <= TODAY).slice().reverse().map(d => `<button type="button" data-d="${esc(d.date)}"><b>${esc(psName(d.psalm))}</b>${esc(d.date.slice(5).replace('-', '/'))}</button>`).join('');
+  $$('#days button').forEach(b => b.classList.toggle('cur', cur && b.dataset.d === cur.date));
+}
+$('#days').onclick = e => { const b = e.target.closest('button'); if (!b) return; picked = true; show(DAYS.find(d => d.date === b.dataset.d)); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+
+/* ---------- language switch ---------- */
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.title = L('Morning Psalms', '晨间诗篇');
+  $('#langb').textContent = L('中文', 'EN');
+  $('#langb').setAttribute('aria-label', L('Switch to Chinese', '切换到英文'));
+  for (const el of $$('[data-en]')) el.textContent = ZH() ? el.dataset.zh : el.dataset.en;
+  $('#copy').textContent = L('Verses of the day are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.', '中文经文引自《和合本》圣经（1919年，公有领域），简体字版。');
+  $('#pscopy').textContent = L('World English Bible (public domain), with “the LORD” for the divine name.', '《和合本》圣经（公有领域）。');
+  if (!cur) $('#msg').textContent = L("Opening today's psalm…", '正在打开今天的诗篇…');
+}
+$('#langb').onclick = async () => {
+  lang = ZH() ? 'en' : 'zh'; LS.set('lang', lang);
+  if (ZH()) { try { await loadZh(); } catch (e) {} }
+  applyLang(); if (cur) show(cur); drawDays(); drawColl(); drawStats(); revealed = false; drawRev();
+};
+applyLang();
+
+/* ---------- boot ---------- */
+prog = LS.get('prog') || {}; stats = LS.get('stats') || stats;
+let FILE_DAYS = [], DB_DAYS = [];
+function setDays() {
+  const by = {};
+  FILE_DAYS.forEach(d => by[d.date] = d);
+  DB_DAYS.forEach(d => by[d.date] = d); // the database wins when both have a day
+  DAYS = Object.values(by).filter(d => d.date && d.verse).sort((a, b) => a.date < b.date ? -1 : 1);
+  const avail = DAYS.filter(d => d.date <= TODAY);
+  if (!avail.length) { if (DAYS.length) $('#msg').textContent = L('Your first psalm opens on ', '第一篇诗篇开放日期：') + fmtDate(DAYS[0].date) + L('.', ''); return false; }
+  $('#msg').hidden = true; $('#main').hidden = false;
+  const latest = avail[avail.length - 1];
+  if (!cur || (!picked && cur.date !== latest.date)) show(latest);
+  else {
+    // the day on screen may have new text (for example a new language): refresh it
+    const fresh = DAYS.find(d => d.date === cur.date);
+    if (fresh && JSON.stringify(fresh) !== JSON.stringify(cur)) { if ($('#prac').hidden) show(fresh); else { cur = fresh; cv = view(fresh); } }
+  }
+  drawDays(); return true;
+}
+(async () => {
+  const timer = setTimeout(() => { if (!DAYS.length) $('#msg').textContent = L('Still waiting for today’s psalm…', '还在等待今天的诗篇…'); }, 10000);
+  const zhReady = ZH() ? loadZh().catch(() => {}) : null;
+  try { FILE_DAYS = await (await fetch('days.json', { cache: 'no-cache' })).json(); } catch (e) { FILE_DAYS = []; }
+  if (zhReady) await zhReady;
+  if (setDays()) clearTimeout(timer);
+  drawStats(); drawColl(); buildQueue();
+  const C = window.claude && typeof window.claude.use === 'function' ? window.claude : null;
+  if (!C) { if (!DAYS.length) { clearTimeout(timer); $('#msg').textContent = L('Today’s psalm is not here yet.', '今天的诗篇还没有上传。'); } return; }
+  db = await C.use('db');
+  if (!db) { if (!DAYS.length) { clearTimeout(timer); $('#msg').textContent = L('Open this page inside Claude to load today’s psalm.', '请在 Claude 里打开此页面，以加载今天的诗篇。'); } return; }
+  try { const user = await C.use('user'); if (user) uid = await user.id(); } catch (e) {}
+  if (uid) {
+    try {
+      const s = await db.collection(`data/users/${uid}`).get();
+      if (!s.metadata || !s.metadata.fromCache || s.docs.length) {
+        const fromDb = {};
+        s.docs.forEach(x => { const v = x.data(); if (x.id === 'stats') stats = { ...v }; else if (x.id.startsWith('v-')) fromDb[v.key] = { ...v }; });
+        // keep anything this browser saved that the db does not have yet
+        for (const k in prog) if (!fromDb[k]) { fromDb[k] = prog[k]; db.doc(`data/users/${uid}/v-${k}`).set(prog[k]).catch(() => {}); }
+        prog = fromDb; LS.set('prog', prog); LS.set('stats', stats);
+      }
+    } catch (e) {}
+  }
+  db.collection('days').onSnapshot(s => {
+    clearTimeout(timer);
+    DB_DAYS = s.docs.map(x => ({ ...x.data() }));
+    if (!setDays() && !DAYS.length) $('#msg').textContent = L('Today’s psalm is on its way.', '今天的诗篇正在准备中。');
+  }, () => { clearTimeout(timer); if (!DAYS.length) $('#msg').textContent = L('Could not load the psalms right now.', '暂时无法加载诗篇。'); });
+  drawStats(); drawColl(); buildQueue();
+  try { dict = await C.use('dictation'); if (dict) $('#mic').hidden = false; } catch (e) {}
+})();
+</script>
+</body>
+</html>
